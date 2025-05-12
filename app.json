@@ -3,7 +3,7 @@
     "name": "tfs_app",
     "slug": "tfs_app",
     "version": "1.0.0",
-
+    "newArchEnabled": true,
     "scheme": "tfs_app",
     "web": {
       "bundler": "metro",
