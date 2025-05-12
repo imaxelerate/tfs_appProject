@@ -1,13 +1,24 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 type TopBarProps = {
     title?: string,
     opacity?: number;
+    canGoBack?: boolean;
 };
 
-export const TopBar = ({ opacity = 1, title}: TopBarProps) => {
+export const TopBar = ({ title, opacity = 1, canGoBack = false }: TopBarProps) => {
+  const router = useRouter();
+
   return (
     <View style={[styles.container, { opacity }]}>
+
+      {canGoBack && (
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Ionicons name="chevron-back" size={24} color="#fff" />
+        </TouchableOpacity>
+      )}
       <Text style={styles.topBarTitle}>{title}</Text>
     </View>
   );
@@ -34,6 +45,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 6,
   },
+
+  backButton: {
+    position: 'absolute',
+    left: 16,
+  },
+
   topBarTitle: {
     color: '#f3f3f3',
     fontSize: 24,
