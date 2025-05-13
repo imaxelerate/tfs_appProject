@@ -2,63 +2,26 @@ import { useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
 
-type PostProps = {
-    timeIcon: React.ReactNode;
-    time: string;
-    userIcon: React.ReactNode;
-    user: string;
-    commentIcon: React.ReactNode;
-    comment: number;
-    text: string;
-    tag: string;
-    tagColor: string;
-    viewIcon: React.ReactNode;
-};
-
-const Post = ({ timeIcon, time, userIcon, user, commentIcon, comment, text, tag, tagColor, viewIcon }: PostProps) => (
-    <View style={styles.postContainer}>
-         <View style={styles.topContainer}>
-            <View style={styles.infoContainer}>
-                {timeIcon}
-                <Text style={styles.timeText}>{time}</Text>
-                {commentIcon}
-                <Text style={styles.commentText}>{comment}</Text>
-            </View>
-            <View style={[styles.tagContainer, { backgroundColor: tagColor }]}>
-                <Text style={styles.tagText}>{tag}</Text>
-            </View>
-        </View>
-        <View style={styles.textContainer}>
-            <Text style={styles.postText}>{text}</Text>
-        </View>
-        <View style={styles.bottomContainer}>
-            <View style={styles.userContainer}>
-                {userIcon}
-                <Text style={styles.userText}>{user}</Text>
-            </View>
-            <TouchableOpacity>
-                {viewIcon}
-            </TouchableOpacity>
-        </View>
-    </View>
-);
+import CommunityPost from '~/components/community/CommunityPost'
 
 export const CommunityPosts = () => {
 
     const posts = [
         { 
+            id: '1',
             timeIcon: <FontAwesome6 name="clock" size={24} color="#f3f3f3" />,
             time: '30m',
             userIcon: <FontAwesome name="user" size={24} color="#f3f3f3" />,
             user: 'SurfGuy123',
             commentIcon: <FontAwesome name="comment" size={24} color="#f3f3f3" />,
-            comment: 1,
+            comment: 3,
             text: 'Saw a shark from a far while swimming earlier today, be cautious!!',
             tag: '#Warning',
             tagColor: '#6B35B0',
             viewIcon: <Ionicons name="chevron-forward" size={24} color="#f3f3f3" />,
         },
         { 
+            id: '2',
             timeIcon: <FontAwesome6 name="clock" size={24} color="#f3f3f3" />,
             time: '38m',
             userIcon: <FontAwesome name="user" size={24} color="#f3f3f3" />,
@@ -71,6 +34,7 @@ export const CommunityPosts = () => {
             viewIcon: <Ionicons name="chevron-forward" size={24} color="#f3f3f3" />,
         },
         { 
+            id: '3',
             timeIcon: <FontAwesome6 name="clock" size={24} color="#f3f3f3" />,
             time: '1h',
             userIcon: <FontAwesome name="user" size={24} color="#f3f3f3" />,
@@ -83,6 +47,7 @@ export const CommunityPosts = () => {
             viewIcon: <Ionicons name="chevron-forward" size={24} color="#f3f3f3" />,
         },
         { 
+            id: '4',
             timeIcon: <FontAwesome6 name="clock" size={24} color="#f3f3f3" />,
             time: '1 day ago',
             userIcon: <FontAwesome name="user" size={24} color="#f3f3f3" />,
@@ -100,7 +65,7 @@ export const CommunityPosts = () => {
         <FlatList 
             data={posts}
             keyExtractor={(item) => item.user + item.time}
-            renderItem={({ item }) => <Post {...item} />}
+            renderItem={({ item }) => <CommunityPost {...item} />}
             style={styles.container}
             contentContainerStyle={{ paddingBottom: 200, gap: 16}}
             showsVerticalScrollIndicator={false}

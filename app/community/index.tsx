@@ -15,7 +15,7 @@ export default function Community() {
 
     return (
         <>
-            <TopBar opacity={1} title="Community"></TopBar>
+            <TopBar opacity={1} title="Communities"></TopBar>
             <View style={styles.container}>
                 <CommunityTabs activeTab={activeTab} setActiveTab={setActiveTab} />
 
