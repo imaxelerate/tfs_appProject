@@ -1,16 +1,33 @@
+import {useState} from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import { BottomNavBar } from '~/components/BottomNavBar';
 import { TopBar } from '~/components/TopBar';
 
 import { CommunityTabs } from '~/components/community/CommunityTabs';
-
+import { CurrentLocation } from '~/components/community/CurrentLocation';
+import { CommunityPosts } from '~/components/community/CommunityPosts';
+import { SavedLocations } from '~/components/community/SavedLocations';
+import { CreatePostButton } from '~/components/community/CreatePostButton';
+import { BottomFade } from '~/components/BottomFade';
+ 
 export default function Community() {
+    const [activeTab, setActiveTab] = useState('Current location');
+
     return (
         <>
             <TopBar opacity={1} title="Community"></TopBar>
             <View style={styles.container}>
-                <Text>Community</Text>
-                <CommunityTabs></CommunityTabs>
+                <CommunityTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+
+                {activeTab === 'Current location' && 
+                    <>
+                        <CurrentLocation /> 
+                        <CommunityPosts />
+                        <CreatePostButton />
+                        <BottomFade></BottomFade>
+                    </>
+                }
+                {activeTab === 'Saved locations' && <SavedLocations />}
             </View>
             <BottomNavBar />
         </>
@@ -20,10 +37,11 @@ export default function Community() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        flexDirection: 'row',
+        flexDirection: 'column',
         backgroundColor: '#1a1a1a',
+        paddingTop: 145,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         gap: 16
     },
 });
