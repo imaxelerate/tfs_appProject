@@ -16,9 +16,12 @@ const TabsButton = ({ title,icon, active, onPress }: ButtonProps) => (
     </TouchableOpacity>
 );
 
-export const CommunityTabs = () => {
-    const [activeTab, setActiveTab] = useState('Current location');
+type CommunityTabsProps = {
+    activeTab: string;
+    setActiveTab: (tab: string) => void;
+};
 
+export const CommunityTabs = ({ activeTab, setActiveTab }: CommunityTabsProps) => {
     return (
         <View style={styles.container}>
             <TabsButton
@@ -39,7 +42,6 @@ export const CommunityTabs = () => {
 
 const styles = StyleSheet.create({
     container: {
-        position: 'absolute',
         width: 336,
         height: 80,
         flexDirection: 'row',

@@ -49,8 +49,8 @@ export const BottomNavBar = () => {
       />
       <NavButton
         title="Warnings"
-        icon={<FontAwesome name="bell"  color="#f3f3f3" size={24} />}
-        iconFilled={<FontAwesome name="bell" color="#098FB5" fill="#098FB5" size={24} />}
+        icon={<FontAwesome name="warning"  color="#f3f3f3" size={24} />}
+        iconFilled={<FontAwesome name="warning" color="#098FB5" fill="#098FB5" size={24} />}
         href='/warnings'
       />
       <NavButton
