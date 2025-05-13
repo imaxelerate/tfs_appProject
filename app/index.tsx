@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, Modal, TouchableOpacity, View } from 'react-native';
 import MapView, { Region } from 'react-native-maps';
 import * as Location from 'expo-location';
 
 import { BottomNavBar } from '~/components/BottomNavBar';
 import { TopBar } from '~/components/TopBar';
+import { FilterButton } from '~/components/map/FilterButton';
+import { FilterModal } from '~/components/map/FilterModal';
 
 export default function Index() {
   const [city, setCity] = useState<string>('Fetching...');
+  const [showDialog, setShowDialog] = useState<boolean>(false);
 
   // omvänd geokodning för att hitta en stad
   const getCityFromCoordinates = async (latitude: number, longitude: number) => {
@@ -35,6 +38,10 @@ export default function Index() {
   return (
     <>
       <TopBar opacity={0.8} title={city}></TopBar>
+      <FilterButton showDialog={showDialog} setShowDialog={setShowDialog} ></FilterButton>
+
+      <FilterModal showDialog={showDialog} setShowDialog={setShowDialog} ></FilterModal>
+
       <View style={styles.container}>
         <MapView
           style={StyleSheet.absoluteFillObject}
@@ -57,5 +64,5 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
+  }
 });

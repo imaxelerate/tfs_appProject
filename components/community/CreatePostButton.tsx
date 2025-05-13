@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     },
     buttonContainer: {
         flexDirection: 'row',
-        alignContent: 'center',
+        alignItems: 'center',
         justifyContent: 'center',
         gap: 16,
     },
