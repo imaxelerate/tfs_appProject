@@ -36,10 +36,10 @@ export const BottomNavBar = () => {
         href='/community'
       />
       <NavButton
-        title="Routes"
+        title="My Trip"
         icon={<FontAwesome6 name="route" color="#f3f3f3" size={24} />}
         iconFilled={<FontAwesome6 name="route" color="#098FB5" fill="#098FB5" size={24} />}
-        href='/routes'
+        href='/my-trip'
       />
       <NavButton
         title="Map"
@@ -48,10 +48,10 @@ export const BottomNavBar = () => {
         href='/'
       />
       <NavButton
-        title="Notifications"
+        title="Warnings"
         icon={<FontAwesome name="bell"  color="#f3f3f3" size={24} />}
         iconFilled={<FontAwesome name="bell" color="#098FB5" fill="#098FB5" size={24} />}
-        href='/notifications'
+        href='/warnings'
       />
       <NavButton
         title="Profile"

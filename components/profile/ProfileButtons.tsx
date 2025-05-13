@@ -37,7 +37,7 @@ export const ProfileButtons = () => {
             </View>
             <View style={styles.button}>
                 <ProfileButton
-                    label="Log Out"
+                    label="Logout"
                     icon={<FontAwesome6 name="arrow-right-from-bracket" color="#f3f3f3" size={20} />}
                     onPress={() => console.log('Logging out')}
                 />
