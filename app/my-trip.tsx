@@ -2,12 +2,12 @@ import { StyleSheet, View, Text } from 'react-native';
 import { BottomNavBar } from '~/components/BottomNavBar';
 import { TopBar } from '~/components/TopBar';
 
-export default function Routes() {
+export default function MyTrip() {
     return (
         <>
-            <TopBar opacity={1} title="Routes"></TopBar>
+            <TopBar opacity={1} title="My Trip"></TopBar>
             <View style={styles.container}>
-                <Text>Routes</Text>
+                <Text>My Trip</Text>
             </View>
             <BottomNavBar />
         </>
