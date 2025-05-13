@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { View, Text, TouchableWithoutFeedback, StyleSheet, TouchableOpacityProps, TouchableOpacity } from 'react-native';
-import { Link, usePathname } from 'expo-router';
+import { Link, RelativePathString, usePathname } from 'expo-router';
 import { FontAwesome, FontAwesome6 } from '@expo/vector-icons';
 
 type ButtonProps = {
@@ -15,7 +15,7 @@ const NavButton = forwardRef<View, ButtonProps>(({ title, icon, href, iconFilled
   const isActive = pathname === href;
 
   return (
-    <Link href={href} asChild>
+    <Link href={href as RelativePathString} asChild>
       <TouchableOpacity ref={ref} {...props}>
         <View style={[styles.button, props.style]}>
           {isActive? iconFilled : icon}
