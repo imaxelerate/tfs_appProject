@@ -1,68 +1,53 @@
-import { useState } from 'react';
-import { StyleSheet, Text, Modal, TouchableOpacity, View } from 'react-native';
-import MapView, { Region } from 'react-native-maps';
-import * as Location from 'expo-location';
+import { Redirect } from "expo-router";
 
-import { BottomNavBar } from '~/components/BottomNavBar';
-import { TopBar } from '~/components/TopBar';
-import { FilterButton } from '~/components/map/FilterButton';
-import { FilterModal } from '~/components/map/FilterModal';
+const Index = () => {
+	return <Redirect href="/onboarding" />;
+};
+export default Index;
 
-export default function Index() {
-  const [city, setCity] = useState<string>('Fetching...');
-  const [showDialog, setShowDialog] = useState<boolean>(false);
+/*import { BgSvg } from '~/components/BgSvg';
+import { OnboardingButton } from '~/components/onboarding/OnboardingButton';
+import { OnboardingCarousel } from '~/components/onboarding/OnboardingCarousel';
+import { AppTitle} from '~/components/AppTitle';
 
-  // omvänd geokodning för att hitta en stad
-  const getCityFromCoordinates = async (latitude: number, longitude: number) => {
-    try {
-      // hämtar stad utifrån latitud och longitud
-      const [location] = await Location.reverseGeocodeAsync({ latitude, longitude });
-      // om den finns uppdatera annars meddela att den är okänd
-      if (location && location.city) {
-        setCity(location.city);
-      } else {
-        setCity('Unknown location');
-      }
-    } catch (error) {
-      // hantering av error
-      console.error('Error fetching city:', error);
-      setCity('Error fetching city');
-    }
-  };
-
-  // kalla på funktionen igen om användare byter region på kartan :)
-  const handleRegionChange = (region: Region) => {
-    getCityFromCoordinates(region.latitude, region.longitude);
-  };
-
-  return (
-    <>
-      <TopBar opacity={0.8} title={city}></TopBar>
-      <FilterButton showDialog={showDialog} setShowDialog={setShowDialog} ></FilterButton>
-
-      <FilterModal showDialog={showDialog} setShowDialog={setShowDialog} ></FilterModal>
-
-      <View style={styles.container}>
-        <MapView
-          style={StyleSheet.absoluteFillObject}
-          initialRegion={{
-            latitude: -31.953512, 
-            longitude: 115.857048,
-            latitudeDelta: 0.01,
-            longitudeDelta: 0.01,
-          }}
-          onRegionChangeComplete={handleRegionChange}
-          zoomEnabled={true}
-          scrollEnabled={true}
-        />
-      </View>
-      <BottomNavBar></BottomNavBar>
-    </>
-  );
+export default function Onboarding() {
+    return (
+        <View style={styles.container}>
+            <BgSvg />
+            <AppTitle />
+            <OnboardingCarousel
+                title="Stay alert for hazards"
+                description="Stay one step ahead. Get real-time alerts for hazards near you."
+                image={require('~/assets/carousel.png')}
+                isActive={true}
+            />            
+            <OnboardingButton
+                label={'Login'}
+                path="/onboarding/login"
+                color={'#1ABA87'}
+            />
+            <Text style={styles.orText}>or</Text>
+            <OnboardingButton
+                label={'Register'}
+                path="/onboarding/register"
+                color={'#D29404'}
+            />
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  }
-});
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#1a1a1a',
+    },
+    orText: {
+        color: '#f3f3f3',
+        fontSize: 16,
+        marginTop: 8,
+        marginBottom: 8,
+        fontWeight: 600,
+    }
+});*/

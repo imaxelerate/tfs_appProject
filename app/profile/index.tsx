@@ -11,10 +11,6 @@ export default function Profile() {
             <TopBar opacity={1} title="Profile"></TopBar>
             <View style={styles.container}>
                 <Text>Profile</Text>
-                <Image
-                    source={require('../assets/profile-pic.jpg')}
-                    style={styles.profileImage}
-                />
                 <ProfileButtons></ProfileButtons>
             </View>
             <BottomNavBar />
