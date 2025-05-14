@@ -9,11 +9,13 @@ type OnboardingCarouselProps = {
 
 export const OnboardingCarousel = ({ title, description, image, isActive }: OnboardingCarouselProps) => {
     return (
-        <View style={styles.container}>
-            <Image source={image} style={styles.image} />
-            <View style={styles.textContainer}>
-                <Text style={styles.title}>{title}</Text>
-                <Text style={styles.description}>{description}</Text>
+        <>
+            <View style={styles.container}>
+                <Image source={image} style={styles.image} />
+                <View style={styles.textContainer}>
+                    <Text style={styles.title}>{title}</Text>
+                    <Text style={styles.description}>{description}</Text>
+                </View>
             </View>
             <View style={styles.pagination}>
                 <View style={[styles.dot, isActive && styles.activeDot]} />
@@ -21,22 +23,21 @@ export const OnboardingCarousel = ({ title, description, image, isActive }: Onbo
                 <View style={styles.dot} />
                 <View style={styles.dot} />
             </View>
-        </View>
+        </>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
         width: 336,
-        height: 394,
+        height: 336,
         borderRadius: 16,
         overflow: 'hidden',
         justifyContent: 'flex-end',
-        marginBottom: 24,
-        marginTop: 24,
+        marginTop: 48,
     },
     image: {
-        position: 'absolute',
+        position: 'relative',
         width: 336,
         height: 336,
         top: 0,
@@ -46,10 +47,12 @@ const styles = StyleSheet.create({
         borderRadius: 16,
     },
     textContainer: {
+        position: 'absolute',
         backgroundColor: 'rgba(0, 0, 0, 0.6)',
         width: '100%',
         padding: 16,
         borderRadius: 12,
+        bottom: 0,
     },
     title: {
         color: '#f3f3f3',
@@ -66,11 +69,12 @@ const styles = StyleSheet.create({
     pagination: {
         flexDirection: 'row',
         alignSelf: 'center',
-        marginTop: 16,
+        marginTop: 32,
+        marginBottom: 32,
     },
     dot: {
-        width: 16,
-        height: 16,
+        width: 30,
+        height: 30,
         borderRadius: '50%',
         backgroundColor: '#f3f3f3',
         marginHorizontal: 6,
