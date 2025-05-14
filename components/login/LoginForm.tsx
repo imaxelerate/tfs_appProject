@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert, Platform, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useState } from 'react';
-import {useRouter} from 'expo-router';
+import { useRouter } from 'expo-router';
 import { FontAwesome, Ionicons } from '@expo/vector-icons';
 
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -14,9 +14,9 @@ type LoginButtonProps = {
     onPress: () => void;
 };
 
-export const LoginButton = ({onPress }: LoginButtonProps) => {
+export const LoginButton = ({ onPress }: LoginButtonProps) => {
     return (
-        <TouchableOpacity 
+        <TouchableOpacity
             style={styles.loginButton}
             onPress={onPress}
         >
@@ -29,7 +29,7 @@ export const RegisterText = ({ }) => {
     const router = useRouter();
 
     return (
-        <TouchableOpacity 
+        <TouchableOpacity
             style={styles.register}
             onPress={() => router.push('/onboarding/register')}
         >
@@ -72,44 +72,52 @@ export const LoginForm = ({ }: LoginFormProps) => {
     };
 
     return (
-        <View style={styles.container}>
-            <View style={styles.inputWrapper}>
-                <View style={styles.iconWrapper}>
-                    <FontAwesome name="envelope" size={24} color="#f3f3f3" style={styles.icon} />
-                </View>
-                <TextInput
-                    placeholder="Email"
-                    placeholderTextColor="#f3f3f350"
-                    value={email}
-                    onChangeText={setEmail}
-                    style={styles.input}
-                />
-            </View>
-
-            <View style={styles.inputWrapper}>
-                <View style={styles.iconWrapper}>
-                    <FontAwesome name="lock" size={24} color="#f3f3f3" style={styles.icon} />
-                </View>
-                <TextInput
-                    placeholder="Password"
-                    placeholderTextColor="#f3f3f350"
-                    value={password}
-                    onChangeText={setPassword}
-                    secureTextEntry={!showPassword}
-                    style={styles.input}
-                />
-                <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIconWrapper}>
-                    <Ionicons
-                        name={showPassword ? 'eye-off' : 'eye'}
-                        size={24}
-                        color="#f3f3f350"
+        <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'height' : 'position'}
+            style={styles.container}
+        >
+            <ScrollView
+                contentContainerStyle={styles.scrollContainer}
+                keyboardShouldPersistTaps="handled"
+            >
+                <View style={styles.inputWrapper}>
+                    <View style={styles.iconWrapper}>
+                        <FontAwesome name="envelope" size={24} color="#f3f3f3" style={styles.icon} />
+                    </View>
+                    <TextInput
+                        placeholder="Email"
+                        placeholderTextColor="#f3f3f350"
+                        value={email}
+                        onChangeText={setEmail}
+                        style={styles.input}
                     />
-                </TouchableOpacity>
-            </View>
+                </View>
 
-            <LoginButton onPress={handleLogin} />
-            <RegisterText />
-        </View>
+                <View style={styles.inputWrapper}>
+                    <View style={styles.iconWrapper}>
+                        <FontAwesome name="lock" size={24} color="#f3f3f3" style={styles.icon} />
+                    </View>
+                    <TextInput
+                        placeholder="Password"
+                        placeholderTextColor="#f3f3f350"
+                        value={password}
+                        onChangeText={setPassword}
+                        secureTextEntry={!showPassword}
+                        style={styles.input}
+                    />
+                    <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIconWrapper}>
+                        <Ionicons
+                            name={showPassword ? 'eye-off' : 'eye'}
+                            size={24}
+                            color="#f3f3f350"
+                        />
+                    </TouchableOpacity>
+                </View>
+
+                <LoginButton onPress={handleLogin} />
+                <RegisterText />
+            </ScrollView>
+        </KeyboardAvoidingView>
     );
 };
 
@@ -118,7 +126,11 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'flex-end',
         alignItems: 'center',
-        paddingBottom: 112,
+    },
+    scrollContainer: {
+        flexGrow: 1,
+        justifyContent: 'flex-end',
+        alignItems: 'center',
     },
     inputWrapper: {
         flexDirection: 'row',
@@ -137,7 +149,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#1ABA87',
-        borderRadius: 16,
+        borderRadius: 12,
     },
     icon: {
         textAlign: 'center',
@@ -180,5 +192,6 @@ const styles = StyleSheet.create({
         color: '#f3f3f3',
         fontSize: 16,
         textAlign: 'center',
+        marginBottom: 112,
     }
 });
