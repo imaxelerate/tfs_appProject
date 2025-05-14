@@ -45,7 +45,7 @@ export const BottomNavBar = () => {
         title="Map"
         icon={<FontAwesome name="map" color="#f3f3f3" size={24} />}
         iconFilled={<FontAwesome name="map" color="#098FB5" fill="#098FB5" size={24} />}
-        href='/'
+        href='/map'
       />
       <NavButton
         title="Warnings"
