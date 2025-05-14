@@ -37,6 +37,7 @@ const styles = StyleSheet.create({
     },
     buttonText: {
         color: '#f3f3f3',
-        fontWeight: '600'
+        fontWeight: '700',
+        fontSize: 20,
     }
 });
