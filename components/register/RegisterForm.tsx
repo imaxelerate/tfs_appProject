@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert, Platform, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useState } from 'react'
 import { useRouter } from 'expo-router';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
@@ -61,7 +61,7 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
             return;
         }
 
-        if(name.length === 0) {
+        if (name.length === 0) {
             Alert.alert('No name found', 'Please enter your name')
             return;
         }
@@ -119,47 +119,57 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
     ];
 
     return (
-        <View style={styles.container}>
-            {inputs.map((input, index) => (
-                <View style={styles.inputWrapper} key={index}>
-                    <View style={styles.iconWrapper}>
-                        <FontAwesome name={input.icon as any} size={24} color="#f3f3f3" />
-                    </View>
-                    <TextInput
-                        placeholder={input.placeholder}
-                        placeholderTextColor="#f3f3f350"
-                        value={input.value}
-                        onChangeText={input.setValue}
-                        onFocus={() => setFocusedInput(input.placeholder)}
-                        onBlur={() => setFocusedInput('')}
-                        style={styles.input}
-                        secureTextEntry={input.secureTextEntry}
-                        keyboardType={input.keyboardType as any}
-                    />
-                    {input.isPassword && (
-                        <TouchableOpacity onPress={input.toggleVisibility} style={styles.eyeIconWrapper}>
-                            <Ionicons
-                                name={input.isVisible ? 'eye-off' : 'eye'}
-                                size={24}
-                                color="#f3f3f350"
+        <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'height' : 'position'}
+            style={styles.container}
+        >
+            <ScrollView
+                contentContainerStyle={styles.scrollContainer}
+                keyboardShouldPersistTaps="handled"
+            >
+                <View style={styles.container}>
+                    {inputs.map((input, index) => (
+                        <View style={styles.inputWrapper} key={index}>
+                            <View style={styles.iconWrapper}>
+                                <FontAwesome name={input.icon as any} size={24} color="#f3f3f3" />
+                            </View>
+                            <TextInput
+                                placeholder={input.placeholder}
+                                placeholderTextColor="#f3f3f350"
+                                value={input.value}
+                                onChangeText={input.setValue}
+                                onFocus={() => setFocusedInput(input.placeholder)}
+                                onBlur={() => setFocusedInput('')}
+                                style={styles.input}
+                                secureTextEntry={input.secureTextEntry}
+                                keyboardType={input.keyboardType as any}
                             />
+                            {input.isPassword && (
+                                <TouchableOpacity onPress={input.toggleVisibility} style={styles.eyeIconWrapper}>
+                                    <Ionicons
+                                        name={input.isVisible ? 'eye-off' : 'eye'}
+                                        size={24}
+                                        color="#f3f3f350"
+                                    />
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                    ))}
+
+                    <View style={styles.checkboxWrapper}>
+                        <TouchableOpacity onPress={() => setTermsAccepted(!termsAccepted)} style={styles.checkbox}>
+                            {termsAccepted ? (
+                                <FontAwesome name="check" size={24} color="#f3f3f3" />
+                            ) : null}
                         </TouchableOpacity>
-                    )}
+                        <Text style={styles.checkboxText}>I agree to the Terms and Conditions</Text>
+                    </View>
+
+                    <RegisterButton onPress={handleRegister} />
+                    <LoginText />
                 </View>
-            ))}
-
-            <View style={styles.checkboxWrapper}>
-                <TouchableOpacity onPress={() => setTermsAccepted(!termsAccepted)} style={styles.checkbox}>
-                    {termsAccepted ? (
-                        <FontAwesome name="check" size={24} color="#f3f3f3" />
-                    ) : null}
-                </TouchableOpacity>
-                <Text style={styles.checkboxText}>I agree to the Terms and Conditions</Text>
-            </View>
-
-            <RegisterButton onPress={handleRegister} />
-            <LoginText />
-        </View>
+            </ScrollView>
+        </KeyboardAvoidingView>
     );
 };
 
@@ -168,7 +178,11 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'flex-end',
         alignItems: 'center',
-        paddingBottom: 112,
+    },
+    scrollContainer: {
+        flexGrow: 1,
+        justifyContent: 'flex-end',
+        alignItems: 'center',
     },
     inputWrapper: {
         flexDirection: 'row',
@@ -187,10 +201,10 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#D29404',
-        borderRadius: 16,
+        borderRadius: 12,
     },
     icon: {
-        marginRight: 16,
+        textAlign: 'center',
     },
     input: {
         flex: 1,
@@ -257,5 +271,6 @@ const styles = StyleSheet.create({
         color: '#f3f3f3',
         fontSize: 16,
         textAlign: 'center',
+        marginBottom: 112,
     }
 });
