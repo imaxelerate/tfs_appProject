@@ -1,13 +1,30 @@
-import { View, Text, StyleSheet, Image, Dimensions } from 'react-native';
+import { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, Image } from 'react-native';
 
-type OnboardingCarouselProps = {
-    title: string;
+type CarouselItem = {
+    title:string;
     description: string;
     image: any;
-    isActive: boolean;
+}
+
+type OnboardingCarouselProps = {
+    items: CarouselItem[];
+    interval?: number;
 };
 
-export const OnboardingCarousel = ({ title, description, image, isActive }: OnboardingCarouselProps) => {
+export const OnboardingCarousel = ({ items, interval, }: OnboardingCarouselProps) => {
+    const [currentIndex, setCurrentIndex] = useState<number>(0);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentIndex((prevIndex) => (prevIndex + 1) % items.length)
+        }, interval)
+        return () => clearInterval(timer);
+    }, [interval, items.length]);
+
+    const { title, description, image } = items[currentIndex];
+
+
     return (
         <>
             <View style={styles.container}>
@@ -18,10 +35,15 @@ export const OnboardingCarousel = ({ title, description, image, isActive }: Onbo
                 </View>
             </View>
             <View style={styles.pagination}>
-                <View style={[styles.dot, isActive && styles.activeDot]} />
-                <View style={styles.dot} />
-                <View style={styles.dot} />
-                <View style={styles.dot} />
+            {items.map((_, index) => (
+                    <View
+                        key={index}
+                        style={[
+                            styles.dot,
+                            currentIndex === index && styles.activeDot,
+                        ]}
+                    />
+                ))}
             </View>
         </>
     );
