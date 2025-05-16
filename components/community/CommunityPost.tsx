@@ -6,19 +6,15 @@ import i18n from '~/i18n';
 
 type PostProps = {
     id: string;
-    timeIcon: React.ReactNode;
     time: string;
-    userIcon: React.ReactNode;
     user: string;
-    commentIcon: React.ReactNode;
     comment: number;
     text: string;
     tag: string;
     tagColor: string;
-    viewIcon: React.ReactNode;
 };
-
-const CommunityPost = ({ id, timeIcon, time, userIcon, user, commentIcon, comment, text, tag, tagColor, viewIcon }: PostProps) => {
+ 
+const CommunityPost = ({ id, time, user, comment, text, tag, tagColor }: PostProps) => {
     const router = useRouter();
 
     return (
@@ -27,9 +23,9 @@ const CommunityPost = ({ id, timeIcon, time, userIcon, user, commentIcon, commen
         >
             <View style={styles.topContainer}>
                 <View style={styles.infoContainer}>
-                    {timeIcon}
+                    <FontAwesome6 name="clock" size={24} color="#f3f3f3" />
                     <Text style={styles.timeText}>{time}</Text>
-                    {commentIcon}
+                    <FontAwesome name="comment" size={24} color="#f3f3f3" />
                     <Text style={styles.commentText}>{comment}</Text>
                 </View>
                 <View style={[styles.tagContainer, { backgroundColor: tagColor }]}>
@@ -41,7 +37,7 @@ const CommunityPost = ({ id, timeIcon, time, userIcon, user, commentIcon, commen
             </View>
             <View style={styles.bottomContainer}>
                 <View style={styles.userContainer}>
-                    {userIcon}
+                    <FontAwesome name="user" size={24} color="#f3f3f3" />
                     <Text style={styles.userText}>{user}</Text>
                 </View>
                 <TouchableOpacity
@@ -50,7 +46,7 @@ const CommunityPost = ({ id, timeIcon, time, userIcon, user, commentIcon, commen
                         params: { text, user, time, comment, tag, tagColor },
                     })}
                 >
-                    {viewIcon}
+                    <Ionicons name="chevron-forward" size={24} color="#f3f3f3" />
                 </TouchableOpacity>
             </View>
         </View>

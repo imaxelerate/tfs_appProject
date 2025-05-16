@@ -6,15 +6,37 @@ import { OnboardingCarousel } from '~/components/onboarding/OnboardingCarousel';
 import { AppTitle} from '~/components/AppTitle';
 
 export default function Onboarding() {
+
+    const carouselItems = [
+        {
+            title: 'Stay aWAre of hazards',
+            description: 'Stay one step ahead. Get real-time alerts for hazards near you.',
+            image: require('~/assets/carousel.png'),
+        },
+        {
+            title: 'Navigate safely',
+            description: 'Be aWAre that your route is safe. aWAre always keeps you updated.',
+            image: require('~/assets/carousel2.png'),
+        },
+        {
+            title: 'Be aWAre of kangarooos',
+            description: 'Do not mess with the kangaroos, or they will punch yaaa',
+            image: require('~/assets/carousel3.png'),
+        },
+        {
+            title: 'Explore confidently',
+            description: 'Know that your surroundings are safe. Always stay aWAre.',
+            image: require('~/assets/carousel4.png'),
+        },
+    ];
+
     return (
         <View style={styles.container}>
             <BgSvg />
             <AppTitle />
             <OnboardingCarousel
-                title="Stay alert for hazards"
-                description="Stay one step ahead. Get real-time alerts for hazards near you."
-                image={require('~/assets/carousel.png')}
-                isActive={true}
+                items={carouselItems}
+                interval={3000}
             />            
             <OnboardingButton
                 label={'Login'}
