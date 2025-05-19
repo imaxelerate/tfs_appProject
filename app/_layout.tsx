@@ -1,6 +1,10 @@
 // app/_layout.tsx
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
+
+import { useEffect } from 'react';
+import * as Notifications from "expo-notifications";
+import NotificationHandler from '~/components/notifications/NotificationHandler';
 
 export default function Layout() {
     return (
@@ -13,9 +17,11 @@ export default function Layout() {
 function AppNavigator() {
     const { isLoggedIn } = useAuth();
 
-    console.log("Is Logged In:", isLoggedIn)
+    console.log("Is Logged In:", isLoggedIn);
 
     return (
+        <>
+        <NotificationHandler />
         <Stack
             screenOptions={{
                 headerShown: false,
@@ -34,5 +40,8 @@ function AppNavigator() {
                 </>
             )}
         </Stack>
+        
+        </>
+        
     );
 }
