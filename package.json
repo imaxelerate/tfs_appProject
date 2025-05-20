@@ -45,10 +45,14 @@
     "react-native-svg": "15.11.2",
     "react-native-swipe-list-view": "^3.2.9",
     "react-native-vector-icons": "^10.2.0",
+
     "react-native-web": "^0.20.0",
     "expo-device": "~7.1.4",
     "expo-updates": "~0.28.13",
     "expo-haptics": "~14.1.4"
+
+    "react-native-web": "^0.20.0"
+
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
