@@ -11,6 +11,31 @@ type LocationProps = {
   riskIcon: React.ReactNode;  
 }
 
+export interface WarningData {
+  location: string;
+  postedAgo: string;
+  state: string;
+  risk: string;
+  riskIconType: string;
+}
+type LocationWarningsProps = {
+  warnings: WarningData[];
+};
+
+
+const getRiskIcon = (type: string) => {
+  switch(type.toLowerCase()) {
+    case 'bushfire':
+      return <Ionicons name="flame" size={40} color="#EB7C0E" />;
+    case 'shark':
+      return <MaterialCommunityIcons name="shark" size={40} color="#098FB5" />;
+    case 'emergency':
+      return <Ionicons name="flame" size={40} color="#BA1A1A" />;
+    default:
+      return <Ionicons name="alert-circle" size={40} color="#fff" />;
+  }
+};
+
 export const Location = ({
   locationIcon,
   location,
@@ -35,49 +60,50 @@ export const Location = ({
   </View>
 );
 
-export const LocationWarnings = () => {
+export const dummyData: WarningData[] = [
+  {
+    location: 'Perth',
+    postedAgo: '2h',
+    state: 'Warning',
+    risk: 'Storm',
+    riskIconType: '',
+  },
+  {
+    location: 'Coogee Beach',
+    postedAgo: '30m',
+    state: 'Alert',
+    risk: 'Shark',
+    riskIconType: 'shark',
+  },
+  {
+    location: 'Wellard',
+    postedAgo: '12h',
+    state: 'Emergency',
+    risk: 'Bushfire',
+    riskIconType: 'bushfire',
+  },
+];
 
-    const posts = [
-
-        {
-            locationIcon: <FontAwesome6 name="location-dot" size={24} color="#f3f3f3" />,
-            location: 'Coogee Beach',
-            postedAgo: '2h',
-            state: 'Warning',
-            risk: 'Bushfire',
-            riskIcon: <Ionicons name="flame" size={40} color="#EB7C0E" />,
-        },
-        {
-            locationIcon: <FontAwesome6 name="location-dot" size={24} color="#f3f3f3" />,
-            location: 'Coogee Beach',
-            postedAgo: '30m',
-            state: 'Alert',
-            risk: 'Shark',
-            riskIcon: <MaterialCommunityIcons name="shark" size={40} color="#098FB5"
-  />,
-        },
-        {
-            locationIcon: <FontAwesome6 name="location-dot" size={24} color="#f3f3f3" />,
-            location: 'Wellard',
-            postedAgo: '12h',
-            state: 'Emergency',
-            risk: 'Bushfire',
-            riskIcon: <Ionicons name="flame" size={40} color="#BA1A1A" />,
-        },
-        
-        
-    ];
-
-    return (
-        <FlatList 
-            data={posts}
-            keyExtractor={(item, index) => `${item.location}-${index}`}
-            renderItem={({ item }) => <Location {...item} />}
-            style={styles.container}
-            contentContainerStyle={{ paddingBottom: 200, gap: 16}}
-            showsVerticalScrollIndicator={false}
+export const LocationWarnings = ({ warnings }: LocationWarningsProps) => {
+  return (
+    <FlatList
+      data={warnings}
+      keyExtractor={(item, index) => `${item.location}-${index}`}
+      renderItem={({ item }) => (
+        <Location
+          locationIcon={<FontAwesome6 name="location-dot" size={24} color="#f3f3f3" />}
+          location={item.location}
+          postedAgo={item.postedAgo}
+          state={item.state}
+          risk={item.risk}
+          riskIcon={getRiskIcon(item.riskIconType)}
         />
-    );
+      )}
+      style={styles.container}
+      contentContainerStyle={{ paddingBottom: 200, gap: 16 }}
+      showsVerticalScrollIndicator={false}
+    />
+  );
 };
 
 const styles = StyleSheet.create({
