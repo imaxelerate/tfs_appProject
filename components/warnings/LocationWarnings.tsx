@@ -98,19 +98,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 
-  /* Left column takes remaining space */
   leftCol: {
     flex: 1,
   },
 
-  /* Right column only as wide as icon */
   rightCol: {
     justifyContent: 'center',
     alignItems: 'flex-end',
     paddingLeft: 12,
   },
 
-  /* small gap between icon and text */
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, FlatList, StyleSheet, Animated, Easing } 
 import { Feather } from '@expo/vector-icons';
 import { database } from '~/utils/firebase';
 import { ref, onValue, remove, off } from 'firebase/database';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
+
 
 type Coordinates = { lat: number; lng: number };
 type Waypoint = { id: string; name: string; coordinates: Coordinates };

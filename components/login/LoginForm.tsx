@@ -71,8 +71,6 @@ export const LoginForm = ({ }: LoginFormProps) => {
 
     };
 
-    /*const handleLogin = () => {( router.push('/map') )}*/
-
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'height' : 'position'}

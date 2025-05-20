@@ -62,7 +62,7 @@ export const usePushNotifications = () : PushNotificationState => {
             }
 
             try {
-                const token = await Notifications.getExpoPushTokenAsync({
+                token = await Notifications.getExpoPushTokenAsync({
                     projectId: Constants.expoConfig?.extra?.eas?.projectId,
                 });
                 console.log("Expo push token received:", token);
@@ -86,7 +86,7 @@ export const usePushNotifications = () : PushNotificationState => {
         } 
     }
 
-    //const isMounted = useRef(true);
+
 
     useEffect(() => {
         registerForPushNotificationsAsync().then((token) => {

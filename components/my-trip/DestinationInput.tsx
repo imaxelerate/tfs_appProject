@@ -45,7 +45,7 @@ export const StartInput = () => {
     return () => off(startRef, 'value', handleStart);
   }, []);
 
-  const editStartPoint = (id) => {
+  const editStartPoint = (id: string) => {
     console.log('Edit start point:', id);
   };
 

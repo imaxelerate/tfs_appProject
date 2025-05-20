@@ -20,27 +20,16 @@ export const Location = ({
   riskIcon,
 }: LocationProps) => (
   <View style={styles.post}>
-    {/* left & right columns */}
     <View style={styles.row}>
-      {/* ─────────────── Left column ─────────────── */}
       <View style={styles.leftCol}>
-        {/* ① location row */}
         <View style={styles.locationRow}>
           {locationIcon}
           <Text style={styles.locationTxt}>{location}</Text>
         </View>
-
-        {/* ② time */}
         <Text style={styles.timeTxt}>{postedAgo}</Text>
-
-        {/* ③ state */}
         <Text style={styles.stateTxt}>{state}</Text>
-
-        {/* ④ risk */}
         <Text style={styles.riskTxt}>{risk}</Text>
       </View>
-
-      {/* ─────────────── Right column ─────────────── */}
       <View style={styles.rightCol}>{riskIcon}</View>
     </View>
   </View>
@@ -103,25 +92,18 @@ const styles = StyleSheet.create({
     backgroundColor: '#313131',
     gap: 12,
   },
-
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-
-  /* Left column takes remaining space */
   leftCol: {
     flex: 1,
   },
-
-  /* Right column only as wide as icon */
   rightCol: {
     justifyContent: 'center',
     alignItems: 'flex-end',
     paddingLeft: 12,
   },
-
-  /* small gap between icon and text */
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
