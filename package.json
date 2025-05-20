@@ -51,7 +51,6 @@
     "expo-updates": "~0.28.13",
     "expo-haptics": "~14.1.4"
 
-    "react-native-web": "^0.20.0"
 
   },
   "devDependencies": {
