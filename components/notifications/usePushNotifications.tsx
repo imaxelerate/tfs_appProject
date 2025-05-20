@@ -11,12 +11,12 @@ import { EventSubscription } from "expo-modules-core";
 
 export interface PushNotificationState {
 
-    notification?: Notifications.Notification;
+    notifications?: Notifications.Notification[];
     expoPushToken?: Notifications.ExpoPushToken;
 }
 
  /* Set up handler*/
-export const usePushNotifications = () : PushNotificationState => {
+export const usePushNotifications = (onNotificationResponse?: (data: any) => void): PushNotificationState => {
     Notifications.setNotificationHandler({
         handleNotification: async () => ({
             shouldPlaySound: false,
@@ -27,10 +27,8 @@ export const usePushNotifications = () : PushNotificationState => {
     });
 
 
-    const [notification, setNotification] = useState<
-        Notifications.Notification | undefined
-        >();
-    
+    const [notifications, setNotifications] = useState<Notifications.Notification[]>([]);
+
     const [expoPushToken, setExpoPushToken] = useState<
         Notifications.ExpoPushToken | undefined
         >();
@@ -94,13 +92,14 @@ export const usePushNotifications = () : PushNotificationState => {
             setExpoPushToken(token);
         });
 
-        notificationListener.current = 
-            Notifications.addNotificationReceivedListener((notification) => {
-                setNotification(notification);
-            });
+        notificationListener.current = Notifications.addNotificationReceivedListener((notifications) => {
+            setNotifications((prev) => [...prev, notifications]);
+        });
         responseListener.current = Notifications.addNotificationResponseReceivedListener((response) => {
-            console.log(response);
-             console.log('Notification response:', JSON.stringify(response, null, 2));
+            console.log('Notification response:', JSON.stringify(response, null, 2));
+            if (onNotificationResponse) {
+                onNotificationResponse(response.notification.request.content.data);
+            }
         });
 
         return() => {
@@ -112,7 +111,7 @@ export const usePushNotifications = () : PushNotificationState => {
 
     return {
     expoPushToken,
-    notification,
+    notifications,
 
     }
 };
