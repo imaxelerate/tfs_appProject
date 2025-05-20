@@ -45,7 +45,7 @@ export const LoginForm = ({ }: LoginFormProps) => {
     const [showPassword, setShowPassword] = useState(false);
     const router = useRouter();
 
-    /*const handleLogin = async () => {
+    const handleLogin = async () => {
 
         const pattern = /^([a-zA-Z0-9_.-])+@([a-zA-Z0-9_.-])+\.([a-zA-Z])+([a-zA-Z])+/;
         const isValidEmail = pattern.test(email)
@@ -69,9 +69,9 @@ export const LoginForm = ({ }: LoginFormProps) => {
             Alert.alert('Login Failed', 'Please check your credentials and try again.');
         }
 
-    };*/
+    };
 
-    const handleLogin = () => {( router.push('/map') )}
+    /*const handleLogin = () => {( router.push('/map') )}*/
 
     return (
         <KeyboardAvoidingView

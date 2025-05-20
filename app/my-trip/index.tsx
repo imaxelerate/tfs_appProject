@@ -2,7 +2,7 @@ import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
 import { BottomNavBar } from '~/components/BottomNavBar';
 import { TopBar } from '~/components/TopBar';
 import { StartInput, StopInput } from '~/components/my-trip/DestinationInput';
-import { WaypointList } from '~/components/my-trip/WaypointsList';
+import Waypoints from '~/components/my-trip/WaypointList';
 
 export default function MyTrip() {
   return (
@@ -16,8 +16,8 @@ export default function MyTrip() {
           <StartInput />
         </View>
 
-        <View style={styles.listContainer}>
-          <WaypointList />
+        <View style={styles.listContainer}> 
+          <Waypoints />
         </View>
 
         <View style={styles.sectionBottom}>
@@ -43,8 +43,7 @@ const styles = StyleSheet.create({
       paddingTop: 30,
       backgroundColor: '1a1a1a',
     },
-    listContainer: {
-      flex: 1, 
+    listContainer: { 
       width: 336,
       backgroundColor: '1a1a1a',
       margin:0,
