@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
-import Swipeable from 'react-native-gesture-handler';
-import { FontAwesome } from '@expo/vector-icons';
-
+import React, { useEffect, useState, useRef } from 'react';
+import { View, Text, TouchableOpacity, FlatList, StyleSheet, Animated, Easing } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { database } from '~/utils/firebase';
-import { ref, set,  onValue, off, remove } from 'firebase/database';
+import { ref, set,  onValue, off, remove, DataSnapshot } from 'firebase/database';
 
 
 type Coordinates = {
@@ -24,110 +22,85 @@ type StopPoint = {
   coordinates: Coordinates;
   type: 'STOP'; 
 };
-const getRandomCoordinate = () => {
-  const lat = (Math.random() * (90 - (-90)) + (-90)).toFixed(6);  // Random lat between -90 and 90
-  const lng = (Math.random() * (180 - (-180)) + (-180)).toFixed(6); // Random lng between -180 and 180
-  return { lat, lng };
-};
 
-const getRandomName = () => {
-  const names = ['Point A', 'Point B', 'Point C', 'Point D', 'Point E'];
-  return names[Math.floor(Math.random() * names.length)];
-};
-
-const deleteStartPoint = () => {
-  const startRef = ref(database, '/destinations/tripData/startPosition');
-  remove(startRef);
-};
-
-const editStartPoint = (id: string) => {
-  console.log('Edit start point:', id);
-  // nav logic 
-};
-
-const deleteStopPoint = () => {
-  const stopRef = ref(database, '/destinations/tripData/endPosition');
-  remove(stopRef);
-};
-
-const editStopPoint = (id: string) => {
-  console.log('Edit stop point:', id);
-  // nav logic
-};
-
-
-export const GeneratedData = () => {
-  useEffect(() => {
-
-    const generateAndSaveWaypoint = async () => {
-      // Generate a single random waypoint
-      const randomWaypoint = {
-        id: `waypoint-${Date.now()}`,
-        name: getRandomName(),
-        coordinates: getRandomCoordinate(),
-        type: 'POINT',
-      };
-
-      
-      try {
-        // Assuming '/destinations/waypoints' is the path you want to save to
-        await set(ref(database, `/destinations/tripData/waypoints/${randomWaypoint.id}`), randomWaypoint);
-        console.log('Waypoint successfully saved to database:', randomWaypoint);
-      } catch (error) {
-        console.error('Error saving waypoint:', error);
-      }
-    };
-
-    generateAndSaveWaypoint(); // Call the async function to generate and save the waypoint
-
-  }, []);
-
-  return null; // You can return some UI or just leave it empty if it's only for generating data
-};
+const CARD_HIDE_DELAY = 3000;
 
 
 export const StartInput = () => {
   const [startPoint, setStartPoint] = useState<StartPoint | null>(null);
+  const [showActions, setShowActions] = useState(false);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const hideTimeout = useRef<number | null>(null);
 
   useEffect(() => {
     const startRef = ref(database, '/destinations/tripData/startPosition');
 
-    const handleStart = (snapshot: any) => {
+    const handleStart = (snapshot: DataSnapshot) => {
       const data = snapshot.val();
-      if (data) {
-        setStartPoint({ ...data, type: 'START' });
-      } else {
-        setStartPoint(null);
-      }
+      if (data) setStartPoint({ id: snapshot.key, ...data, type: 'START' });
+      else setStartPoint(null);
     };
 
     onValue(startRef, handleStart);
     return () => off(startRef, 'value', handleStart);
   }, []);
 
+  const editStartPoint = (id: string) => {
+    console.log('Edit start point:', id);
+  };
+
+  const deleteStartPoint = () => {
+    const startRef = ref(database, '/destinations/tripData/startPosition');
+    remove(startRef);
+  };
+
+  const showWithAnimation = () => {
+    setShowActions(true);
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 200,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start();
+
+    if (hideTimeout.current) clearTimeout(hideTimeout.current);
+    hideTimeout.current = setTimeout(() => {
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 200,
+        easing: Easing.in(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => setShowActions(false));
+    }, CARD_HIDE_DELAY);
+  };
+
   return (
     <View style={styles.destination_container}>
-      <View style={styles.row}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onLongPress={showWithAnimation}
+        style={styles.row}
+      >
         <Text style={styles.text}>
           {startPoint ? startPoint.name : 'Set Start Point'}
         </Text>
-        {startPoint && (
-          <View style={styles.inlineActions}>
+        {startPoint && showActions && (
+          <Animated.View style={[styles.inlineActions, { opacity: fadeAnim }]}>
             <TouchableOpacity
-              style={[styles.inlineButton, styles.edit]}
+              style={[styles.actionButton]}
               onPress={() => editStartPoint(startPoint.id)}
             >
-              <Text style={styles.buttonText}>Edit</Text>
+               <Feather name="edit-2" size={20} color="#fff" />
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.inlineButton, styles.delete]}
+              style={[styles.actionButton]}
               onPress={deleteStartPoint}
             >
-              <Text style={styles.buttonText}>Delete</Text>
+             <Feather name="trash-2" size={20} color="#fff" />
             </TouchableOpacity>
-          </View>
+          </Animated.View>
         )}
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -136,46 +109,79 @@ export const StartInput = () => {
 
 export const StopInput = () => {
   const [stopPoint, setStopPoint] = useState<StopPoint | null>(null);
+  const [showActions, setShowActions] = useState(false);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const hideTimeout = useRef<number | null>(null);
 
   useEffect(() => {
     const stopRef = ref(database, '/destinations/tripData/endPosition');
 
-    const handleStop = (snapshot: any) => {
-      const data = snapshot.val();
-      if (data) {
-        setStopPoint({ ...data, type: 'STOP' });
-      } else {
-        setStopPoint(null);
-      }
-    };
+    const handleStop = (snapshot: DataSnapshot) => {
+    const data = snapshot.val();
+    if (data) setStopPoint({ id: snapshot.key, ...data, type: 'STOP' });
+    else setStopPoint(null);
+  };
 
-    onValue(stopRef, handleStop);
-    return () => off(stopRef, 'value', handleStop);
-  }, []);
+  onValue(stopRef, handleStop);
+  return () => off(stopRef, 'value', handleStop);
+}, []);
+
+  const editStopPoint = (id: string) => {
+    console.log('Edit stop point:', id);
+  };
+
+  const deleteStopPoint = () => {
+    const stopRef = ref(database, '/destinations/tripData/endPosition');
+    remove(stopRef);
+  };
+
+  const showWithAnimation = () => {
+    setShowActions(true);
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 200,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start();
+
+    if (hideTimeout.current) clearTimeout(hideTimeout.current);
+    hideTimeout.current = setTimeout(() => {
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 200,
+        easing: Easing.in(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => setShowActions(false));
+    }, CARD_HIDE_DELAY);
+  };
 
   return (
     <View style={styles.destination_container}>
-      <View style={styles.row}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onLongPress={showWithAnimation}
+        style={styles.row}
+      >
         <Text style={styles.text}>
           {stopPoint ? stopPoint.name : 'Set Stop Point'}
         </Text>
-        {stopPoint && (
-          <View style={styles.inlineActions}>
+        {stopPoint && showActions && (
+          <Animated.View style={[styles.inlineActions, { opacity: fadeAnim }]}>
             <TouchableOpacity
-              style={[styles.inlineButton, styles.edit]}
+              style={[styles.actionButton]}
               onPress={() => editStopPoint(stopPoint.id)}
             >
-              <Text style={styles.buttonText}>Edit</Text>
+               <Feather name="edit-2" size={20} color="#fff" />
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.inlineButton, styles.delete]}
+              style={[styles.actionButton]}
               onPress={deleteStopPoint}
             >
-              <Text style={styles.buttonText}>Delete</Text>
+              <Feather name="trash-2" size={20} color="#fff" />
             </TouchableOpacity>
-          </View>
+          </Animated.View>
         )}
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -192,56 +198,20 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 6,
   },
-  text: {
-    color: '#fff',
-    fontSize: 16,
-    marginLeft: 10,
-  },
-
-  actionsContainer: {
-    flexDirection: 'row',
-    marginTop: 10,
-  },
-  actionButton: {
-    marginRight: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-  },
-
-  actionText: {
-    color: '#fff',
-    fontWeight: 'bold',
-  },
-
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  
   inlineActions: {
     flexDirection: 'row',
   },
-  
   inlineButton: {
     marginLeft: 10,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
+    paddingVertical: 8,  
+    paddingHorizontal: 12,
     borderRadius: 8,
   },
-  
-  edit: {
-    backgroundColor: 'blue',
-  },
-  
-  delete: {
-    backgroundColor: 'red',
-  },
-  
-  buttonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 'bold',
-  },
+  actionButton: { paddingVertical: 0, paddingHorizontal: 12, marginLeft: 10 },
+  text: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
 });
