@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert, Platform, K
 import { useState } from 'react'
 import { useRouter } from 'expo-router';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
+import Toast from 'react-native-toast-message';
 
 
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
@@ -57,35 +58,59 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
     const handleRegister = async () => {
 
         if (username.length < 3) {
-            Alert.alert('Username Too Short', 'Username must be at least 3 characters long.');
+            Toast.show({
+                type: 'error',
+                text1: 'Username too short',
+                text2: 'Username must be at least 3 characters long.',
+            });
             return;
         }
 
         if (name.length === 0) {
-            Alert.alert('No name found', 'Please enter your name')
+            Toast.show({
+                type: 'error',
+                text1: 'No name found',
+                text2: 'Please enter your name',
+            });
             return;
         }
 
         const pattern = /^([a-zA-Z0-9_.-])+@([a-zA-Z0-9_.-])+\.([a-zA-Z])+([a-zA-Z])+/;
         const isValidEmail = pattern.test(email)
         if (!isValidEmail) {
-            Alert.alert('Invalid Email', 'Please enter a valid email address.');
+            Toast.show({
+                type: 'error',
+                text1: 'Invalid email',
+                text2: 'Please enter a valid email.',
+            });
             return;
         }
 
 
         if (password !== confirmPassword) {
-            Alert.alert('Password Mismatch', 'The passwords do not match.');
+            Toast.show({
+                type: 'error',
+                text1: 'Password mismatch',
+                text2: 'The passwords do not match.',
+            });
             return;
         }
 
         if (password.length < 6) {
-            Alert.alert('Weak Password', 'Password must be at least 6 characters long.');
+            Toast.show({
+                type: 'error',
+                text1: 'Weak password',
+                text2: 'Passwords must be at least 6 characters long.',
+            });
             return;
         }
 
         if (!termsAccepted) {
-            Alert.alert('Terms and Conditions', 'You must agree to the terms and conditions to register.');
+            Toast.show({
+                type: 'error',
+                text1: 'Terms and conditions',
+                text2: 'You must agree to the terms and conditions to register.',
+            });
             return;
         }
 
@@ -93,16 +118,32 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
             await updateProfile(user, { displayName: username });
-            Alert.alert('Registration Successful', `Welcome, ${username}!`);
+            Toast.show({
+                type: 'success',
+                text1: 'Registration succesful!',
+                text2: `Welcome, ${username}!`,
+            });
             router.push('/map');
         } catch (error: any) {
             console.error(error);
             if (error.code === 'auth/email-already-in-use') {
-                Alert.alert('Email Already In Use', 'This email is already registered. Try logging in instead.');
+                Toast.show({
+                    type: 'error',
+                    text1: 'Email already in use',
+                    text2: 'This email is already registered. Try logging in instead.',
+                });
             } else if (error.code === 'auth/invalid-email') {
-                Alert.alert('Invalid Email', 'Please enter a valid email address.');
+                Toast.show({
+                    type: 'error',
+                    text1: 'Invalid email',
+                    text2: 'Please enter a valid email adress.',
+                });
             } else {
-                Alert.alert('Registration Error', error.message);
+                Toast.show({
+                    type: 'error',
+                    text1: 'Registration error',
+                    text2: error.message,
+                });
             }
         }
 

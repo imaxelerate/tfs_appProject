@@ -1,6 +1,8 @@
 // app/_layout.tsx
 import { router, Stack } from 'expo-router';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
+import Toast from 'react-native-toast-message';
+import { toastConfig } from '~/utils/toastConfig';
 
 import { useEffect } from 'react';
 import * as Notifications from "expo-notifications";
@@ -10,6 +12,7 @@ export default function Layout() {
     return (
         <AuthProvider>
             <AppNavigator />
+            <Toast config={toastConfig} position="bottom"/>
         </AuthProvider>
     );
 }

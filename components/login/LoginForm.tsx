@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert, Platform, K
 import { useState } from 'react';
 import { router, useRouter } from 'expo-router';
 import { FontAwesome, Ionicons } from '@expo/vector-icons';
+import Toast from 'react-native-toast-message';
 
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '~/utils/firebase';
@@ -50,23 +51,39 @@ export const LoginForm = ({ }: LoginFormProps) => {
         const pattern = /^([a-zA-Z0-9_.-])+@([a-zA-Z0-9_.-])+\.([a-zA-Z])+([a-zA-Z])+/;
         const isValidEmail = pattern.test(email)
         if (!isValidEmail) {
-            Alert.alert('Invalid Email', 'Please enter a valid email address.');
+            Toast.show({
+                type: 'error',
+                text1: 'Invalid email',
+                text2: 'Please enter a valid email address.',
+            });
             return;
         }
 
         if (password.length < 6) {
-            Alert.alert('Invalid Password', 'Password must be at least 6 characters long.');
+            Toast.show({
+                type: 'error',
+                text1: 'Invalid password',
+                text2: 'Password must be at least 6 characters long.',
+            });
             return;
         }
 
         try {
             const userCredential = await signInWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
-            Alert.alert('Login Successful', `Welcome back, ${user.email}!`);
+            Toast.show({
+                type: 'success',
+                text1: 'Login successful',
+                text2: `Welcome back, ${user.displayName}!`,
+            });
             router.push('/map');
         } catch (error) {
             console.error(error);
-            Alert.alert('Login Failed', 'Please check your credentials and try again.');
+            Toast.show({
+                type: 'error',
+                text1: 'Login failed',
+                text2: 'Please check your credentials and try again.',
+            });
         }
 
     };
