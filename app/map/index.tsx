@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { StyleSheet, Text, Modal, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Region } from 'react-native-maps';
 import * as Location from 'expo-location';
 
@@ -154,7 +154,7 @@ export default function Map() {
         for(let j = i + 1; j < pins.length; j++) {
           if (visited.has(j)) continue; 
 
-          // hämta pin
+          // hämta andra pin
           const targetPin = pins[j];
 
           // beräkna absoluta differensen mellan pinsen
@@ -170,7 +170,7 @@ export default function Map() {
         }
       }
       
-      // Beräkna medelvärdet av latitude och longitud av pinsen
+      // Beräkna medelvärdet av latitude och longitud av pinsen för att placera på korrekt ställe
       const { latitude: avgLat, longitude: avgLon } = groupOfPins.reduce(
         (acc, pin) => ({
           latitude: acc.latitude + pin.latitude,
@@ -179,7 +179,6 @@ export default function Map() {
         { latitude: 0, longitude: 0 }
       );
 
-      // Beräkna medelvärdet genom att dela mängden pins
       const numPins = groupOfPins.length
     
       // lägg till i grupp
