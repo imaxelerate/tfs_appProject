@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
-import i18n from '~/i18n';
 
 
 type PostProps = {
@@ -29,7 +28,7 @@ const CommunityPost = ({ id, time, user, comment, text, tag, tagColor }: PostPro
                     <Text style={styles.commentText}>{comment}</Text>
                 </View>
                 <View style={[styles.tagContainer, { backgroundColor: tagColor }]}>
-                    <Text style={styles.tagText}>{"#" + i18n.t("tags."+tag)}</Text>
+                    <Text style={styles.tagText}>{tag}</Text>
                 </View>
             </View>
             <View style={styles.textContainer}>

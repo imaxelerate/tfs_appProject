@@ -2,6 +2,7 @@ import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 
 import { useRouter } from 'expo-router';
+import { getAuth, signOut } from 'firebase/auth';
 
 type ProfileProps = {
     label: string;
@@ -22,10 +23,21 @@ const ProfileButton = ({ label, icon, onPress, isLogOut }: ProfileProps) => (
 export const ProfileButtons = () => {
 
     const router = useRouter();
+    const auth = getAuth();
+
+    const handleLogout = async () => {
+        try {
+            await signOut(auth);
+            router.replace('/onboarding');
+        } catch (error) {
+            console.error('Error logging out:', error);
+        }
+    };
+
     return (
         <View style={styles.container}>
             <ProfileButton
-                label="Edit Profile"
+                label="Edit profile"
                 icon={<FontAwesome6 name="user-pen" color="#f3f3f3" size={20} />}
                 onPress={() => router.push('/profile/edit-profile')}
             />
@@ -37,7 +49,7 @@ export const ProfileButtons = () => {
             <ProfileButton
                 label="Logout"
                 icon={<FontAwesome6 name="arrow-right-from-bracket" color="#f3f3f3" size={20} />}
-                onPress={() => console.log('Logging out')}
+                onPress={handleLogout}
             />
         </View>
     );
@@ -61,7 +73,7 @@ const styles = StyleSheet.create({
         width: 336,
         height: 48,
         borderRadius: 16,
-        backgroundColor: '#444',
+        backgroundColor: '#313131',
     },
     contentContainer: {
         flexDirection: 'row',

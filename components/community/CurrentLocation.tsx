@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: 'flex-start',
         justifyContent: 'space-between',
-        gap: 10,
+        gap: 8,
         paddingHorizontal: 16,
         paddingVertical: 12,
         borderRadius: 16,
