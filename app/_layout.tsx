@@ -1,4 +1,3 @@
-// app/_layout.tsx
 import { router, Stack } from 'expo-router';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
 import Toast from 'react-native-toast-message';
@@ -12,7 +11,7 @@ export default function Layout() {
     return (
         <AuthProvider>
             <AppNavigator />
-            <Toast config={toastConfig} position="bottom"/>
+            <Toast config={toastConfig} position="bottom" />
         </AuthProvider>
     );
 }
@@ -24,27 +23,29 @@ function AppNavigator() {
 
     return (
         <>
-        <NotificationHandler />
-        <Stack
-            screenOptions={{
-                headerShown: false,
-                animation: 'fade',
-            }}
-        >
-            {!isLoggedIn ? (
-                <Stack.Screen name="onboarding" />
-            ) : (
+            <NotificationHandler />
+            <Stack
+                screenOptions={{
+                    headerShown: false,
+                    animation: 'fade',
+                }}
+            >
                 <>
-                    <Stack.Screen name="map" />
-                    <Stack.Screen name="community" />
-                    <Stack.Screen name="my-trip" />
-                    <Stack.Screen name="warnings" />
-                    <Stack.Screen name="profile" />
+                    {!isLoggedIn ? (
+                        <Stack.Screen name="onboarding" />
+                    ) : (
+                        <>
+                            <Stack.Screen name="map" />
+                            <Stack.Screen name="community" />
+                            <Stack.Screen name="my-trip" />
+                            <Stack.Screen name="warnings" />
+                            <Stack.Screen name="profile" />
+                        </>
+                    )}
                 </>
-            )}
-        </Stack>
-        
+            </Stack>
+
         </>
-        
+
     );
 }

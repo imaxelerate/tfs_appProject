@@ -3,7 +3,7 @@ import { StyleSheet, View, Text, Image } from 'react-native';
 import { BottomNavBar } from '~/components/BottomNavBar';
 import { TopBar } from '~/components/TopBar';
 
-import { ProfileImage } from '~/components/profile/ProfileImage'
+import { ProfileInfo } from '~/components/profile/ProfileInfo'
 import { ProfileButtons } from '~/components/profile/ProfileButtons';
 import { DeleteAccount } from '~/components/profile/DeleteAccount';
 
@@ -12,7 +12,7 @@ export default function Profile() {
         <>
             <TopBar opacity={1} title="Profile"></TopBar>
             <View style={styles.container}>
-                <ProfileImage />
+                <ProfileInfo />
                 <ProfileButtons></ProfileButtons>
                 <DeleteAccount></DeleteAccount>
             </View>

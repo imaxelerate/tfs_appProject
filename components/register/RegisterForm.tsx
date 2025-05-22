@@ -3,10 +3,12 @@ import { useState } from 'react'
 import { useRouter } from 'expo-router';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
+import { ref, set } from 'firebase/database'
 
 
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '~/utils/firebase';
+import { database } from '~/utils/firebase';
 
 type RegisterFormProps = {
 
@@ -118,6 +120,16 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
             await updateProfile(user, { displayName: username });
+
+            await set(ref(database, `users/${user.uid}`), {
+                uid: user.uid,
+                email: user.email,
+                username: username,
+                name: name,
+                phoneNumber: phoneNumber,
+                createdAt: new Date().toISOString(),
+              });
+
             Toast.show({
                 type: 'success',
                 text1: 'Registration succesful!',
@@ -152,7 +164,7 @@ export const RegisterForm = ({ }: RegisterFormProps) => {
 
     const inputs = [
         { placeholder: 'Username', value: username, setValue: setUsername, icon: 'user' },
-        { placeholder: 'Name', value: name, setValue: setName, icon: 'user' },
+        { placeholder: 'Name', value: name, setValue: setName, icon: 'id-badge' },
         { placeholder: 'Email', value: email, setValue: setEmail, icon: 'envelope', keyboardType: 'email-address' },
         { placeholder: 'Phone Number', value: phoneNumber, setValue: setPhoneNumber, icon: 'phone', keyboardType: 'phone-pad' },
         { placeholder: 'Password', value: password, setValue: setPassword, icon: 'lock', secureTextEntry: !showPassword, isPassword: true, toggleVisibility: () => setShowPassword(!showPassword), isVisible: showPassword },
