@@ -32,7 +32,7 @@ export default function ChangePassword() {
             router.back();
         } catch (error) {
             console.error(error);
-            Toast.show({ type: 'error', text1: 'Error changing password', text2: String(error.message) });
+            Toast.show({ type: 'error', text1: 'Error changing password'});
         }
     };
 
