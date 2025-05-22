@@ -22,7 +22,7 @@ type LocationWarningsProps = {
   warnings: WarningData[];
 };
 
-
+// Give the right icon for push notifications
 const getRiskIcon = (type: string) => {
   switch(type.toLowerCase()) {
     case 'bushfire':
@@ -36,6 +36,7 @@ const getRiskIcon = (type: string) => {
   }
 };
 
+// Location component UI card for warnings
 export const Location = ({
   locationIcon,
   location,
@@ -60,6 +61,7 @@ export const Location = ({
   </View>
 );
 
+// Dummy data for demo
 export const dummyData: WarningData[] = [
   {
     location: 'Perth',
@@ -84,6 +86,7 @@ export const dummyData: WarningData[] = [
   },
 ];
 
+// Create a list of warnings
 export const LocationWarnings = ({ warnings }: LocationWarningsProps) => {
   return (
     <FlatList
