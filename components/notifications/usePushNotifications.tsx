@@ -8,15 +8,15 @@ import Constants from "expo-constants";
 import { Platform } from "react-native";
 import { EventSubscription } from "expo-modules-core"; 
 
-
+// Hook returns list of recived notifications and token is possible
 export interface PushNotificationState {
-
     notifications?: Notifications.Notification[];
     expoPushToken?: Notifications.ExpoPushToken;
 }
 
- /* Set up handler*/
+ // Set up handler for when user interacts with notification
 export const usePushNotifications = (onNotificationResponse?: (data: any) => void): PushNotificationState => {
+    // Foreground notifications
     Notifications.setNotificationHandler({
         handleNotification: async () => ({
             shouldPlaySound: false,
@@ -28,16 +28,14 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
 
 
     const [notifications, setNotifications] = useState<Notifications.Notification[]>([]);
+    const [expoPushToken, setExpoPushToken] = useState< Notifications.ExpoPushToken | undefined>();
 
-    const [expoPushToken, setExpoPushToken] = useState<
-        Notifications.ExpoPushToken | undefined
-        >();
-
+    // Subscribe by storing in useRef
     const notificationListener = useRef<EventSubscription | null>(null);
     const responseListener     = useRef<EventSubscription | null>(null);
 
 
-    /* Ask OS for permissions then return expo token */
+    // Ask OS for permissions, registrate expo token 
     async function registerForPushNotificationsAsync() {
         let token;
 
@@ -59,6 +57,7 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
                 return; 
             }
 
+            // Try to get expo token from config files
             try {
                 token = await Notifications.getExpoPushTokenAsync({
                     projectId: Constants.expoConfig?.extra?.eas?.projectId,
@@ -69,6 +68,7 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
                 console.error("Error getting push token:", e);
             }
 
+            // Android specific notification settings using expo notifications API 
             if (Platform.OS === "android") {
                 await Notifications.setNotificationChannelAsync("default", {
                     name: "default",
@@ -77,8 +77,6 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
                     lightColor: "#FF231F7C",
                 });
                 }
-            
-        
         }else{
             console.log("ERROR: Use physical device")
         } 
@@ -88,13 +86,13 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
 
     useEffect(() => {
         registerForPushNotificationsAsync().then((token) => {
-            console.log("Token in useEffect:", token);
             setExpoPushToken(token);
         });
-
+        // Listener for reciving notifications
         notificationListener.current = Notifications.addNotificationReceivedListener((notifications) => {
             setNotifications((prev) => [...prev, notifications]);
         });
+        // Listener for interaction with notifications
         responseListener.current = Notifications.addNotificationResponseReceivedListener((response) => {
             console.log('Notification response:', JSON.stringify(response, null, 2));
             if (onNotificationResponse) {
@@ -106,7 +104,6 @@ export const usePushNotifications = (onNotificationResponse?: (data: any) => voi
             notificationListener.current?.remove();
             responseListener.current?.remove();    
         };
-
     }, []);
 
     return {

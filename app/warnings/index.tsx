@@ -15,15 +15,21 @@ export default function Warnings() {
   const [activeTab, setActiveTab] = useState('Warnings');
   const [activeNotification, setActiveNotification] = useState<WarningData | null>(null);
 
+
+  // Notification component
+  const newActiveNotification = (data: any): WarningData => ({
+    location: typeof data.location === 'string' ? data.location : 'Unknown location',
+    postedAgo: typeof data.postedAgo === 'string' ? data.postedAgo : 'Just now',
+    state: typeof data.state === 'string' ? data.state : 'Warning',
+    risk: typeof data.risk === 'string' ? data.risk : 'Unknown risk',
+    riskIconType: typeof data.riskIcon === 'string' ? data.riskIcon : '',
+  });
+
+
+
+  // Handle notifications being tapped by user
   const onNotificationResponse = (data: any) => {
-    const newActiveNotification: WarningData = {
-      location: data.location || 'Unknown location',
-      postedAgo: data.postedAgo || 'Just now',
-      state: data.state || 'Warning',
-      risk: data.risk || 'Unknown risk',
-      riskIconType: data.riskIcon || 'alert',
-    };
-    setActiveNotification(newActiveNotification);
+    setActiveNotification(newActiveNotification(data));
     setActiveTab('Warnings'); 
   };
 
@@ -35,19 +41,11 @@ export default function Warnings() {
       setActiveNotification(null);
       return;
     }
-
     const latestNotif = notifications[notifications.length - 1];
     const data = latestNotif.request.content.data || {};
 
-    const newWarning: WarningData = {
-      location: typeof data.location === 'string' ? data.location : 'Unknown location',
-      postedAgo: typeof data.postedAgo === 'string' ? data.postedAgo : 'Just now',
-      state: typeof data.state === 'string' ? data.state : 'Warning',
-      risk: typeof data.risk === 'string' ? data.risk : 'Unknown risk',
-      riskIconType: typeof data.riskIcon === 'string' ? data.riskIcon : 'alert',
-    };
-
-    setActiveNotification(newWarning);
+    // Triggers when notification is recived
+    setActiveNotification(newActiveNotification(data));
 
     const timer = setTimeout(() => {
       setActiveNotification(null);
@@ -56,6 +54,7 @@ export default function Warnings() {
     return () => clearTimeout(timer);
   }, [notifications]);
 
+  // Combine dummy data and notifications recived
   const combinedWarnings = activeNotification ? [activeNotification, ...dummyData] : dummyData;
 
   return (

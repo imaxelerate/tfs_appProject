@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
-type LocationProps = {
+type TripWarningProps = {
   locationIcon: React.ReactNode;   
   location: string;                
   postedAgo: string;          
@@ -11,14 +11,14 @@ type LocationProps = {
   riskIcon: React.ReactNode;  
 }
 
-export const Location = ({
+const TripWarning = ({
   locationIcon,
   location,
   postedAgo,
   state,
   risk,
   riskIcon,
-}: LocationProps) => (
+}: TripWarningProps) => (
   <View style={styles.post}>
     <View style={styles.row}>
       <View style={styles.leftCol}>
@@ -72,7 +72,7 @@ export const TripWarnings = () => {
         <FlatList 
             data={posts}
             keyExtractor={(item, index) => `${item.location}-${index}`}
-            renderItem={({ item }) => <Location {...item} />}
+            renderItem={({ item }) => <TripWarning {...item} />}
             style={styles.container}
             contentContainerStyle={{ paddingBottom: 200, gap: 16}}
             showsVerticalScrollIndicator={false}

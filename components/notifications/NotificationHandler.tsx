@@ -6,6 +6,7 @@ export default function NotificationHandler() {
   const router = useRouter();
 
   useEffect(() => {
+    //Listens for when the user taps a notification
     const subscription = Notifications.addNotificationResponseReceivedListener(response => {
       const data = response.notification.request.content.data as Record<string, any>;;
       const screen = data?.screen || data?.data?.screen;
