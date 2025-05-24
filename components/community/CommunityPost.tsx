@@ -2,18 +2,20 @@ import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
 
+import { formatTimeAgo } from '~/utils/time';
 
 type PostProps = {
     id: string;
-    time: string;
+    time: number;
     user: string;
     comment: number;
     text: string;
     tag: string;
     tagColor: string;
+    city: string;
 };
  
-const CommunityPost = ({ id, time, user, comment, text, tag, tagColor }: PostProps) => {
+const CommunityPost = ({ id, time, user, comment, text, tag, tagColor, city }: PostProps) => {
     const router = useRouter();
 
     return (
@@ -23,7 +25,7 @@ const CommunityPost = ({ id, time, user, comment, text, tag, tagColor }: PostPro
             <View style={styles.topContainer}>
                 <View style={styles.infoContainer}>
                     <FontAwesome6 name="clock" size={24} color="#f3f3f3" />
-                    <Text style={styles.timeText}>{time}</Text>
+                    <Text style={styles.timeText}>{formatTimeAgo(Number(time))}</Text>
                     <FontAwesome name="comment" size={24} color="#f3f3f3" />
                     <Text style={styles.commentText}>{comment}</Text>
                 </View>
@@ -42,7 +44,7 @@ const CommunityPost = ({ id, time, user, comment, text, tag, tagColor }: PostPro
                 <TouchableOpacity
                     onPress={() => router.push({
                         pathname: `/community/${id}`,
-                        params: { text, user, time, comment, tag, tagColor },
+                        params: { text, user, time, comment, tag, tagColor, city },
                     })}
                 >
                     <Ionicons name="chevron-forward" size={24} color="#f3f3f3" />

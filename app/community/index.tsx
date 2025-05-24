@@ -8,10 +8,12 @@ import { CurrentLocation } from '~/components/community/CurrentLocation';
 import { CommunityPosts } from '~/components/community/CommunityPosts';
 import { SavedLocations } from '~/components/community/SavedLocations';
 import { CreatePostButton } from '~/components/community/CreatePostButton';
+import { PostModal } from '~/components/community/PostModal';
 import { BottomFade } from '~/components/BottomFade';
  
 export default function Community() {
     const [activeTab, setActiveTab] = useState('Current location');
+    const [showModal, setShowModal] = useState(false);
 
     return (
         <>
@@ -23,7 +25,8 @@ export default function Community() {
                     <>
                         <CurrentLocation /> 
                         <CommunityPosts />
-                        <CreatePostButton />
+                        <CreatePostButton onPress={() => setShowModal(true)} />
+                        <PostModal visible={showModal} onClose={() => setShowModal(false)} />
                         <BottomFade></BottomFade>
                     </>
                 }

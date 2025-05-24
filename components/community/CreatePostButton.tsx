@@ -2,15 +2,16 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 
 type CreatePostButtonProps = {
+    onPress: () => void;
 };
 
-export const CreatePostButton = () => {
+export const CreatePostButton = ({ onPress }: CreatePostButtonProps) => {
     return (
 
-        <TouchableOpacity style={styles.postButton}>
+        <TouchableOpacity style={styles.postButton} onPress={onPress}>
             <View style={styles.buttonContainer}>
                 <FontAwesome6 name="add" size={24} color="#f3f3f3" />
-                <Text style={styles.postButtonText}>Create Post</Text>
+                <Text style={styles.postButtonText}>Create post</Text>
             </View>
         </TouchableOpacity>
     );

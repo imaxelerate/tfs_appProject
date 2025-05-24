@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
@@ -6,8 +7,63 @@ import { TopBar } from '~/components/TopBar';
 import Comment from '~/components/community/Comment';
 import { BottomNavBar } from '~/components/BottomNavBar';
 
+import { formatTimeAgo } from '~/utils/time';
+
+import { database } from '~/utils/firebase';
+import { ref, onValue, push, runTransaction } from 'firebase/database';
+import { getAuth } from 'firebase/auth';
+
 export default function PostDetail() {
-    const { id, time, user, comment, text, tag, tagColor } = useLocalSearchParams();
+    const { id, user, time, comment, text, tag, tagColor, city } = useLocalSearchParams();
+    const [comments, setComments] = useState<any[]>([]);
+    const [newComment, setNewComment] = useState('');
+
+    const [inputHeight, setInputHeight] = useState(48);
+
+    useEffect(() => {
+        const postRef = ref(database, `communities/${city}/posts/${id}/comments`);
+        const unsubscribe = onValue(postRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                const parsedComments = Object.entries(data).map(([id, value]: any) => ({
+                    id,
+                    ...value,
+                    city,
+                }));
+                setComments(parsedComments);
+            } else {
+                setComments([]);
+            }
+        });
+
+        return () => unsubscribe();
+    }, [id, city]);
+
+    const handleSendComment = async () => {
+        if (newComment.trim() === '') return;
+    
+        const auth = getAuth();
+        const user = auth.currentUser;
+        const username = user?.displayName || user?.email || 'Anonymous';
+    
+        const newCommentObj = {
+            user: username,
+            comment: newComment,
+        };
+    
+        const commentsRef = ref(database, `communities/${city}/posts/${id}/comments`);
+        await push(commentsRef, newCommentObj);
+    
+        const postRef = ref(database, `communities/${city}/posts/${id}`);
+        await runTransaction(postRef, (post) => {
+            if (post) {
+                post.comment = (post.comment || 0) + 1;
+            }
+            return post;
+        });
+    
+        setNewComment('');
+    };
 
     return (
         <>
@@ -17,11 +73,11 @@ export default function PostDetail() {
                     <View style={styles.topContainer}>
                         <View style={styles.infoContainer}>
                             <FontAwesome6 name="clock" size={24} color="#f3f3f3" />
-                            <Text style={styles.timeText}>{time}</Text>
+                            <Text style={styles.timeText}>{formatTimeAgo(Number(time))}</Text>
                             <FontAwesome name="comment" size={24} color="#f3f3f3" />
-                            <Text style={styles.commentText}>{comment}</Text>
+                            <Text style={styles.commentText}>{comments.length}</Text>
                         </View>
-                        <View style={[styles.tagContainer, { backgroundColor: tagColor }]}>
+                        <View style={[styles.tagContainer, { backgroundColor: tagColor as string}]}>
                             <Text style={styles.tagText}>{tag}</Text>
                         </View>
                     </View>
@@ -35,17 +91,19 @@ export default function PostDetail() {
                         </View>
                     </View>
                     <ScrollView style={styles.commentsContainer} contentContainerStyle={{ paddingBottom: 100, gap: 16 }}>
-                        <Comment id="1" user="SurfGirl" comment="Wow, that's crazy! Stay safe out there! 🌊" />
-                        <Comment id="2" user="OceanLover" comment="Thanks for the heads-up, appreciate it!" />
-                        <Comment id="3" user="DiverDan" comment="That's why I always carry my GoPro, never know what you'll catch on film!" />
+                        {comments.map((c) => (
+                            <Comment key={c.id} user={c.user} comment={c.comment} />
+                        ))}
                     </ScrollView>
                     <View style={styles.commentInputContainer}>
                         <TextInput
+                            value={newComment}
+                            onChangeText={setNewComment}
                             placeholder="Comment..."
                             placeholderTextColor="#31313150"
                             style={styles.commentInput}
                         />
-                        <TouchableOpacity style={styles.sendButton}>
+                        <TouchableOpacity style={styles.sendButton} onPress={handleSendComment}>
                             <Ionicons name="send-sharp" size={24} color="#f3f3f3" />
                         </TouchableOpacity>
                     </View>
@@ -76,7 +134,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.15,
         shadowRadius: 6,
         elevation: 5,
-        paddingBottom: 50,
     },
     topContainer: {
         flexDirection: 'row',
@@ -128,11 +185,12 @@ const styles = StyleSheet.create({
     },
     commentsContainer: {
         marginTop: 16,
+        width: '100%',
+        height: 360,
     },
     commentInputContainer: {
-        flex: 1,
         flexDirection: 'row',
-        marginBottom: 16,
+        marginTop: 16,
         gap: 8,
     },
     commentInput: {
