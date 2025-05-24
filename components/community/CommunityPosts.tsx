@@ -1,12 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect} from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
+import * as Location from 'expo-location';
+import { ref, onValue } from 'firebase/database';
 
+import { database } from '~/utils/firebase';
 import CommunityPost from '~/components/community/CommunityPost'
+
+type CommunityPostProps = {
+    id: string;
+  text: string;
+  user: string;
+  time: number;
+  tag: string;
+  tagColor: string;
+  comment: number;
+  city: string;
+}
 
 export const CommunityPosts = () => {
 
-    const posts = [
+    /*const posts = [
         { 
             id: '1',
             time: '30m',
@@ -43,15 +57,55 @@ export const CommunityPosts = () => {
             tag: '#Help',
             tagColor: '#1ABA87',
         },
-    ];
+    ];*/
+
+    const [posts, setPosts] = useState<CommunityPostProps[]>([]);
+
+    useEffect(() => {
+        const fetchPosts = async () => {
+            try {
+                /*const { coords } = await Location.getCurrentPositionAsync({});*/
+                const coords = {
+                    latitude: -31.953512,
+                    longitude: 115.857048,
+                };
+                const [geo] = await Location.reverseGeocodeAsync(coords);
+                const city = geo?.city ?? 'Unknown';
+
+                const communityRef = ref(database, `communities/${city}/posts`);
+                onValue(communityRef, (snapshot) => {
+                    const data = snapshot.val();
+                    if (!data) return setPosts([]);
+
+                    const postArray = Object.entries(data).map(([id, value]: any) => ({
+                        id,
+                        text: value.text,
+                        user: value.user,
+                        time: value.time,
+                        tag: value.tag,
+                        tagColor: value.tagColor,
+                        comment: value.comment || 0,
+                        city,
+                    }));
+                    postArray.sort((a, b) => b.time - a.time);
+
+                    setPosts(postArray);
+                });
+            } catch (error) {
+                console.error('Error fetching posts:', error);
+            }
+        };
+
+        fetchPosts();
+    }, []);
 
     return (
         <FlatList 
             data={posts}
-            keyExtractor={(item) => item.user + item.time}
+            keyExtractor={(item) => item.id}
             renderItem={({ item }) => <CommunityPost {...item} />}
             style={styles.container}
-            contentContainerStyle={{ paddingBottom: 200, gap: 16}}
+            contentContainerStyle={{ paddingBottom: 200, gap: 16 }}
             showsVerticalScrollIndicator={false}
         />
     );

@@ -1,14 +1,12 @@
-import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome, FontAwesome6, Ionicons } from '@expo/vector-icons';
 
 type CommentProps = {
-    id: string;
     user: string;
     comment: string;
 };
 
-const Comment = ({ id, user, comment }: CommentProps) => {
+const Comment = ({user, comment }: CommentProps) => {
 
     return (
         <View 
@@ -16,7 +14,7 @@ const Comment = ({ id, user, comment }: CommentProps) => {
         >
             <View style={styles.topContainer}>
                 <View style={styles.infoContainer}>
-                    <FontAwesome name="user" size={24} color="#f3f3f3" />
+                    <FontAwesome name="user" size={16} color="#f3f3f370" />
                     <Text style={styles.userText}>{user}</Text>
                 </View>
             </View>
@@ -54,7 +52,7 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     userText: {
-        color: '#f3f3f3'
+        color: '#f3f3f370'
     },
     text: {
         color: '#f3f3f3',

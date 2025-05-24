@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
+import * as Location from 'expo-location';
 
 type ButtonProps = {
     title: string;
@@ -21,13 +22,34 @@ const CommunityLocation = ({ title,icon, saveIcon }: ButtonProps) => (
 );
 
 export const CurrentLocation = () => {
-    const [currentLocation, setCurrentLocation] = useState('Cooge Beach');
+    const [city, setCity] = useState('');
+
+    useEffect(() => {
+        const fetchCity = async () => {
+            /*const { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                console.warn('Permission to access location was denied');
+                setCity('Location not allowed');
+                return;
+            }*/
+    
+            /*const { coords } = await Location.getCurrentPositionAsync({});*/
+            const coords = {
+                latitude: -31.953512,
+                longitude: 115.857048,
+            };
+            const [geo] = await Location.reverseGeocodeAsync(coords);
+            setCity(geo?.city ?? 'Unknown');
+        };
+    
+        fetchCity();
+    }, []);
 
     return (
         <View style={styles.container}>
             <CommunityLocation
                 icon={<FontAwesome6 name="location-dot" color="#f3f3f3" size={24} />}
-                title={currentLocation}
+                title={city}
                 saveIcon={<FontAwesome6 name="bookmark" color="#f3f3f3" size={24} />}
             />
         </View> 

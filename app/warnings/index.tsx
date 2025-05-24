@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'column',
         backgroundColor: '#1a1a1a',
-        paddingTop: 150,
+        paddingTop: 145,
         alignItems: 'center',
         justifyContent: 'flex-start',
         gap: 16
